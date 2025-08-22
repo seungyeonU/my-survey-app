@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey for Foreigners</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>Online Survey</h1>
+    <form @submit.prevent="submitSurvey">
+      <label>Name: <input v-model="form.name" required></label><br>
+      <label>Country: <input v-model="form.country" required></label><br>
+      <label>Feedback: <textarea v-model="form.feedback"></textarea></label><br>
+      <button type="submit">Submit</button>
+    </form>
+
+    <h2>Responses</h2>
+    <ul>
+      <li v-for="(r, i) in responses" :key="i">
+        {{ r.name }} ({{ r.country }}) - {{ r.feedback }}
+      </li>
+    </ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
