@@ -1,30 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>Survey for Foreigners</title>
-  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>My Survey Platform</title>
+<style>
+  body { display: flex; font-family: Arial, sans-serif; margin: 0; }
+  #sidebar { width: 200px; background: #f0f0f0; padding: 20px; }
+  #sidebar button { display: block; width: 100%; margin-bottom: 10px; }
+  #main { flex: 1; padding: 20px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  #map { width: 100%; height: 300px; background: #ddd; margin-bottom: 20px; }
+  .question { margin-bottom: 10px; }
+</style>
 </head>
 <body>
-  <div id="app">
-    <h1>Online Survey</h1>
-    <form @submit.prevent="submitSurvey">
-      <label>Name: <input v-model="form.name" required></label><br>
-      <label>Country: <input v-model="form.country" required></label><br>
-      <label>Feedback: <textarea v-model="form.feedback"></textarea></label><br>
-      <button type="submit">Submit</button>
-    </form>
-
-    <h2>Responses</h2>
-    <ul>
-      <li v-for="(r, i) in responses" :key="i">
-        {{ r.name }} ({{ r.country }}) - {{ r.feedback }}
-      </li>
-    </ul>
+  <div id="sidebar">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('register')">설문 등록</button>
+    <button onclick="showPage('survey')">설문 참여</button>
+    <button onclick="showPage('result')">설문 결과보기</button>
+    <button onclick="showPage('translate')">설문 번역</button>
   </div>
 
-  <script src="app.js"></script>
+  <div id="main">
+    <!-- Home -->
+    <div id="home" class="page active">
+      <h2>Home - 진행중인 설문</h2>
+      <div id="map">[지도 영역]</div>
+      <div id="surveyList"></div>
+    </div>
+
+    <!-- 설문 등록 -->
+    <div id="register" class="page">
+      <h2>설문 등록</h2>
+      <form id="registerForm">
+        설문 제목: <input type="text" name="title" required /><br/>
+        위치: <input type="text" name="location" required /><br/>
+        <div id="questions"></div>
+        <button type="button" onclick="addQuestion()">문항 추가</button><br/>
+        <button type="submit">등록</button>
+      </form>
+      <p id="registerMsg"></p>
+    </div>
+
+    <!-- 설문 참여 -->
+    <div id="survey" class="page">
+      <h2>설문 참여</h2>
+      <div id="surveySelect"></div>
+      <form id="surveyForm" style="display:none;"></form>
+      <p id="surveyMsg"></p>
+    </div>
+
+    <!-- 설문 결과보기 -->
+    <div id="result" class="page">
+      <h2>설문 결과</h2>
+      <div id="responses"></div>
+    </div>
+
+    <!-- 설문 번역 -->
+    <div id="translate" class="page">
+      <h2>설문 번역</h2>
+      <div id="translateSelect"></div>
+      번역 언어 선택:
+      <select id="langSelect">
+        <option value="en">영어</option>
+        <option value="ja">일본어</option>
+        <option value="zh">중국어</option>
+      </select>
+      <button onclick="translateSurvey()">번역</button>
+      <div id="translatedSurvey"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
 </body>
 </html>
